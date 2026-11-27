@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>الجلسة ٨ – عالم الـ Style</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --teal:#00C4A7; --teal-dark:#009E86; --yellow:#FFD234; --yellow-dark:#E6A000;
+  --dark:#1A1A2E; --dark2:#252545; --white:#FFFFFF; --coral:#FF8A65;
+  --r:clamp(14px,4vw,26px); --rs:clamp(10px,2.5vw,16px);
+  --f-xs:clamp(11px,2.8vw,14px); --f-sm:clamp(13px,3.5vw,17px); --f-md:clamp(16px,4.2vw,22px);
+  --f-lg:clamp(20px,5.5vw,32px); --f-xl:clamp(24px,7vw,44px); --f-2xl:clamp(60px,18vw,140px);
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html,body{width:100%;height:100%;overflow:hidden;}
+body{font-family:'Tajawal',sans-serif;background:var(--dark);color:var(--white);-webkit-tap-highlight-color:transparent;user-select:none;touch-action:none;}
+input{user-select:text;-webkit-user-select:text;}
+#progress{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--teal),var(--yellow));transition:width .4s ease;z-index:400;border-radius:0 4px 4px 0;}
+#logo{position:fixed;top:clamp(8px,1.8vh,16px);right:clamp(10px,3.5vw,22px);z-index:300;display:flex;align-items:center;gap:clamp(6px,1.8vw,10px);background:rgba(255,255,255,0.1);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,0.18);padding:clamp(5px,1.3vh,8px) clamp(12px,3.2vw,18px) clamp(5px,1.3vh,8px) clamp(6px,1.8vw,9px);border-radius:999px;max-width:min(76vw,320px);}
+#logo-mark{width:clamp(56px,13vw,76px);height:clamp(26px,6vw,34px);flex-shrink:0;display:flex;align-items:center;justify-content:center;background:transparent;}
+#logo-mark img{width:100%;height:100%;object-fit:contain;display:block;}
+.l-txt{display:flex;flex-direction:column;min-width:0;}
+.l-name{font-size:clamp(9px,2.1vw,12.5px);font-weight:800;letter-spacing:.3px;color:var(--white);line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.l-sub{font-size:clamp(7px,1.6vw,9.5px);font-weight:700;color:var(--yellow);letter-spacing:.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+#sessbadge{position:fixed;top:clamp(8px,1.8vh,16px);left:clamp(10px,3.5vw,22px);z-index:300;background:rgba(255,255,255,.1);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.18);padding:clamp(5px,1.3vh,8px) clamp(12px,3.5vw,18px);border-radius:999px;font-size:var(--f-xs);font-weight:800;color:#fff;}
+.slide{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;padding:clamp(64px,13vh,90px) clamp(14px,5vw,48px) clamp(52px,9vh,72px);overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;touch-action:pan-y;scrollbar-width:none;opacity:0;transform:translateX(-32px) scale(.96);transition:opacity .48s cubic-bezier(.4,0,.2,1),transform .48s cubic-bezier(.4,0,.2,1);pointer-events:none;will-change:opacity,transform;}
+.slide::-webkit-scrollbar{display:none;}
+.si{width:100%;max-width:640px;margin:auto;display:flex;flex-direction:column;align-items:center;gap:clamp(10px,2.2vh,18px);}
+.slide.active{opacity:1;transform:none;pointer-events:all;}
+.slide.exit{opacity:0;transform:translateX(32px) scale(1.03);}
+.bg-dark{background:linear-gradient(150deg,#1A1A2E,#252545);}
+.bg-teal{background:linear-gradient(150deg,#00C4A7,#006B5A);}
+.bg-yellow{background:linear-gradient(150deg,#FFD234,#E6A000);color:var(--dark);}
+.bg-purple{background:linear-gradient(150deg,#2B1D5E,#1A1A2E);}
+.bg-mixed{background:linear-gradient(150deg,#1A1A2E,#00C4A7);}
+.blob{position:absolute;border-radius:50%;filter:blur(48px);opacity:.14;pointer-events:none;animation:bf 9s ease-in-out infinite;}
+.b1{width:42vw;height:42vw;max-width:220px;max-height:220px;background:var(--yellow);top:-8%;left:-6%;}
+.b2{width:36vw;height:36vw;max-width:190px;max-height:190px;background:var(--teal);bottom:-6%;right:-5%;animation-delay:4s;}
+@keyframes bf{0%,100%{transform:translate(0,0)}50%{transform:translate(10px,-12px)}}
+.nav{position:fixed;top:50%;transform:translateY(-50%);z-index:300;width:clamp(36px,8.5vw,48px);height:clamp(36px,8.5vw,48px);border-radius:50%;border:none;background:rgba(255,255,255,0.12);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#fff;font-size:clamp(15px,3.8vw,20px);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .2s,transform .15s;}
+.nav:active{background:rgba(255,255,255,.28);transform:translateY(-50%) scale(.9);}
+#np{right:clamp(6px,2.5vw,16px);}
+#nn{left:clamp(6px,2.5vw,16px);}
+#dots{position:fixed;bottom:clamp(10px,2.2vh,18px);left:50%;transform:translateX(-50%);z-index:300;display:flex;gap:clamp(4px,1.4vw,7px);align-items:center;}
+.dot{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.28);transition:all .3s;cursor:pointer;flex-shrink:0;}
+.dot.on{width:clamp(16px,5vw,22px);border-radius:4px;background:var(--yellow);}
+.tag{display:inline-block;background:var(--yellow);color:var(--dark);font-size:var(--f-xs);font-weight:800;letter-spacing:1px;padding:clamp(4px,.9vh,6px) clamp(12px,3.5vw,18px);border-radius:999px;flex-shrink:0;}
+.tag-dk{background:var(--dark);color:var(--yellow);}
+.tag-tl{background:var(--teal);color:var(--white);}
+h1{font-size:var(--f-xl);font-weight:900;line-height:1.28;text-align:center;}
+.sub{font-size:var(--f-sm);font-weight:500;opacity:.87;text-align:center;line-height:1.65;}
+.en{direction:ltr;unicode-bidi:isolate;}
+.ht{color:var(--teal);} .hy{color:var(--yellow);} .hd{color:var(--dark);} .htd{color:var(--teal-dark);}
+.grid{display:grid;gap:clamp(9px,2.5vw,16px);width:100%;}
+.g2{grid-template-columns:repeat(2,1fr);}
+.g3{grid-template-columns:1fr;}
+@media (min-width:560px){.g3{grid-template-columns:repeat(3,1fr);}}
+.g4{grid-template-columns:repeat(2,1fr);}
+@media (min-width:560px){.g4{grid-template-columns:repeat(4,1fr);}}
+@media (max-width:340px){.g2{grid-template-columns:1fr;}}
+.card{background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.16);border-radius:var(--r);padding:clamp(13px,3.5vw,22px) clamp(10px,3vw,18px);text-align:center;display:flex;flex-direction:column;align-items:center;gap:7px;animation:cIn .45s ease both;transition:transform .2s,background .2s,border-color .2s;cursor:pointer;}
+.card:active{transform:scale(.96);}
+.card.sel{background:rgba(255,210,52,.22);border-color:var(--yellow);}
+.ci{font-size:clamp(26px,7vw,40px);line-height:1;}
+.ct{font-size:var(--f-sm);font-weight:800;color:var(--white);}
+.cd{font-size:var(--f-xs);font-weight:500;opacity:.85;line-height:1.55;}
+.c-tl{background:rgba(0,196,167,.15);border-color:rgba(0,196,167,.3);}
+.c-yl{background:rgba(255,210,52,.15);border-color:rgba(255,210,52,.3);}
+.card .rv{display:none;font-size:var(--f-xs);font-weight:700;line-height:1.55;}
+.card.open .rv{display:block;animation:pI .3s ease both;}
+.card.open .hint{display:none;}
+.card .hint{font-size:clamp(10px,2.4vw,12px);opacity:.55;font-weight:700;}
+.card.yes{background:rgba(0,196,167,.28);border-color:var(--teal);}
+.card.no{background:rgba(255,138,101,.2);border-color:var(--coral);}
+.card.term.open{background:rgba(255,210,52,.16);border-color:var(--yellow);}
+.lst{list-style:none;width:100%;display:flex;flex-direction:column;gap:clamp(8px,1.8vh,13px);}
+.lst li{display:flex;align-items:center;gap:clamp(9px,2.5vw,15px);background:rgba(255,255,255,.09);border-radius:var(--rs);padding:clamp(11px,2.5vw,15px) clamp(13px,3.5vw,18px);font-size:var(--f-sm);font-weight:600;line-height:1.6;animation:sR .42s ease both;}
+.lst li:nth-child(1){animation-delay:.05s}.lst li:nth-child(2){animation-delay:.12s}.lst li:nth-child(3){animation-delay:.19s}.lst li:nth-child(4){animation-delay:.26s}.lst li:nth-child(5){animation-delay:.33s}.lst li:nth-child(6){animation-delay:.40s}.lst li:nth-child(7){animation-delay:.47s}
+.lst.sm li{font-size:var(--f-xs);}
+.ldot{width:clamp(26px,6.5vw,34px);height:clamp(26px,6.5vw,34px);border-radius:50%;background:var(--yellow);color:var(--dark);font-size:clamp(12px,3vw,16px);font-weight:900;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.cmp{display:flex;width:100%;border-radius:var(--r);overflow:hidden;box-shadow:0 14px 36px rgba(0,0,0,.32);position:relative;}
+.cs{flex:1;padding:clamp(16px,4.5vw,28px) clamp(12px,3.5vw,22px);text-align:center;display:flex;flex-direction:column;align-items:center;gap:7px;}
+.cs.l{background:var(--teal);}
+.cs.r{background:var(--dark2);}
+.cen{font-size:clamp(16px,4.5vw,26px);font-weight:900;letter-spacing:.3px;}
+.car{font-size:var(--f-xs);font-weight:500;opacity:.92;line-height:1.6;}
+.cem{font-size:clamp(26px,7.5vw,40px);}
+.vsc{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--yellow);color:var(--dark);font-size:clamp(10px,2.8vw,14px);font-weight:900;width:clamp(30px,8vw,42px);height:clamp(30px,8vw,42px);border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 3px var(--dark);z-index:5;}
+.strip{width:100%;border-radius:var(--rs);text-align:center;padding:clamp(11px,2.5vw,15px) clamp(13px,3.5vw,18px);font-size:var(--f-xs);font-weight:600;line-height:1.7;}
+.strip-y{background:rgba(255,210,52,.12);border:1.5px solid rgba(255,210,52,.25);}
+.strip-t{background:rgba(0,196,167,.14);border:1.5px solid rgba(0,196,167,.35);}
+.qb{background:rgba(255,255,255,.1);border:2px dashed rgba(255,255,255,.3);border-radius:var(--r);padding:clamp(16px,4.5vw,28px) clamp(14px,4vw,36px);text-align:center;width:100%;}
+.stars{position:absolute;inset:0;pointer-events:none;overflow:hidden;}
+.star{position:absolute;width:5px;height:5px;border-radius:50%;background:var(--yellow);opacity:0;animation:tw 2.5s ease-in-out infinite;}
+@keyframes tw{0%,100%{opacity:0;transform:scale(.4)}50%{opacity:.7;transform:scale(1.3)}}
+.pool{display:flex;flex-wrap:wrap;gap:clamp(6px,2vw,10px);justify-content:center;width:100%;}
+.fbk{text-align:center;font-weight:800;font-size:var(--f-xs);min-height:18px;line-height:1.6;}
+.carmini{width:100%;background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.2);border-radius:var(--r);padding:clamp(16px,4vw,26px);text-align:center;}
+.carmini .ci3{font-size:clamp(34px,9vw,50px);display:block;margin-bottom:6px;}
+.carmini .ct3{font-size:var(--f-md);font-weight:800;line-height:1.6;}
+.carmini .cg3{font-size:var(--f-xs);opacity:.65;margin-top:4px;}
+.carnav{display:flex;justify-content:center;gap:10px;margin-top:14px;flex-wrap:wrap;}
+.cbtn{background:rgba(255,255,255,.16);border:none;color:#fff;padding:8px 20px;border-radius:999px;font-weight:800;font-size:var(--f-xs);cursor:pointer;font-family:'Tajawal',sans-serif;}
+.cbtn:disabled{opacity:.3;}
+.cflag{margin-top:12px;background:rgba(255,138,101,.18);border:1.5px solid rgba(255,138,101,.4);border-radius:var(--rs);padding:8px 12px;font-size:var(--f-xs);display:none;line-height:1.7;}
+.cflag.show{display:block;}
+.cflag.good{background:rgba(0,196,167,.18);border-color:rgba(0,196,167,.45);}
+.cdots{display:flex;justify-content:center;gap:5px;margin-top:10px;}
+.cdots span{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.25);}
+.cdots span.on{background:var(--yellow);}
+.quizbtns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px;}
+.qbtn{background:rgba(255,255,255,.14);border:1.5px solid rgba(255,255,255,.28);color:#fff;padding:clamp(8px,2vh,11px) clamp(14px,3.8vw,22px);border-radius:999px;font-weight:800;font-size:var(--f-xs);cursor:pointer;font-family:'Tajawal',sans-serif;}
+.qbtn:active{transform:scale(.96);}
+.qbtn:disabled{opacity:.35;pointer-events:none;}
+.pcard{width:100%;background:rgba(255,255,255,.1);border:1.5px solid rgba(255,255,255,.2);border-inline-start:4px solid var(--yellow);border-radius:var(--rs);padding:clamp(10px,2.5vw,14px);display:flex;gap:10px;align-items:center;text-align:right;}
+.pcard p{flex:1;font-size:var(--f-xs);font-weight:600;line-height:1.75;}
+.pcard .pl{display:block;font-size:clamp(9px,2.2vw,11px);color:var(--yellow);font-weight:800;margin-bottom:2px;}
+.copyb{background:var(--yellow);color:var(--dark);border:none;border-radius:999px;padding:6px 12px;font-weight:800;font-size:var(--f-xs);cursor:pointer;font-family:'Tajawal',sans-serif;flex-shrink:0;}
+.copyb.done{background:var(--teal);color:#fff;}
+.tools{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;}
+.tool{background:rgba(255,255,255,.12);border:1.5px solid rgba(255,255,255,.22);border-radius:999px;padding:6px 14px;font-size:var(--f-xs);font-weight:800;}
+.rinput{width:100%;max-width:440px;padding:clamp(10px,2.5vh,14px) 16px;border-radius:999px;border:none;font-family:'Tajawal',sans-serif;font-size:var(--f-sm);text-align:center;}
+.rinput:focus{outline:2px solid var(--yellow);}
+.sbtn{background:var(--yellow);color:var(--dark);border:none;padding:clamp(9px,2.2vh,12px) clamp(20px,5vw,30px);border-radius:999px;font-weight:900;font-size:var(--f-sm);cursor:pointer;font-family:'Tajawal',sans-serif;}
+.savedmsg{font-size:var(--f-xs);font-weight:800;color:var(--yellow);display:none;margin-top:10px;line-height:1.6;}
+.savedmsg.show{display:block;}
+.refcard{width:100%;background:#fff;color:var(--dark);border-radius:var(--r);padding:clamp(14px,4vw,24px);text-align:right;box-shadow:0 14px 36px rgba(0,0,0,.3);}
+.refcard h3{font-size:var(--f-md);font-weight:900;color:var(--teal-dark);margin-bottom:8px;text-align:center;}
+.refrow{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px dashed rgba(26,26,46,.15);font-size:var(--f-xs);font-weight:600;line-height:1.7;}
+.refrow:last-child{border-bottom:none;}
+.refrow b{color:var(--teal-dark);}
+.refrow .ri{font-size:18px;flex-shrink:0;}
+@keyframes cIn{from{opacity:0;transform:translateY(22px) scale(.95)}to{opacity:1;transform:none}}
+@keyframes sR{from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:none}}
+@keyframes pI{from{opacity:0;transform:scale(.65)}to{opacity:1;transform:none}}
+@keyframes bn{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.check{list-style:none;width:100%;display:flex;flex-direction:column;gap:8px;}
+.check li{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.09);border:1.5px solid transparent;border-radius:var(--rs);padding:10px 14px;font-size:var(--f-xs);font-weight:700;line-height:1.6;cursor:pointer;transition:background .15s,border-color .15s;}
+.check li .bx{width:24px;height:24px;border-radius:7px;border:2px solid rgba(255,255,255,.5);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:14px;}
+.check li.done{background:rgba(0,196,167,.2);border-color:var(--teal);}
+.check li.done .bx{background:var(--teal);border-color:var(--teal);}
+a.tool{color:inherit;text-decoration:none;cursor:pointer;transition:background .15s,border-color .15s;}
+a.tool:hover,a.tool:active{background:rgba(255,210,52,.22);border-color:var(--yellow);}
+.pbtn{background:rgba(255,255,255,.12);border:1.5px solid var(--teal);color:#fff;padding:clamp(6px,1.8vw,9px) clamp(11px,3vw,16px);border-radius:999px;font-weight:800;font-size:var(--f-xs);cursor:pointer;font-family:'Tajawal',sans-serif;transition:background .15s,color .15s;}
+</style>
+</head>
+<body>
+
+<div id="progress"></div>
+
+<div id="logo">
+  <div id="logo-mark"><img src="data:image/png;base64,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" alt="شعار مؤسسة رواد المستقبل التعليمية"></div>
+  <div class="l-txt">
+    <span class="l-name">مؤسسة رواد المستقبل التعليمية</span>
+    <span class="l-sub">إعداد: المهندسة ريان دباغية</span>
+  </div>
+</div>
+
+<div id="sessbadge">الجلسة ٨</div>
+
+<button class="nav" id="np" onclick="go(-1)" aria-label="السابق">&#8594;</button>
+<button class="nav" id="nn" onclick="go(1)"  aria-label="التالي">&#8592;</button>
+<div id="dots"></div>
+
+<!-- s0 · الغلاف -->
+<div class="slide bg-dark active" id="s0">
+  <div class="stars" id="stars"></div>
+  <div class="blob b1"></div><div class="blob b2"></div>
+  <div class="si">
+    <svg viewBox="0 0 240 150" fill="none" style="width:min(240px,72vw);animation:bn 3s ease-in-out infinite;">
+      <circle cx="42" cy="40" r="22" fill="#FFD234"/>
+      <circle cx="35" cy="35" r="3.5" fill="#1A1A2E"/><circle cx="49" cy="35" r="3.5" fill="#1A1A2E"/>
+      <path d="M35 47 Q42 54 49 47" stroke="#1A1A2E" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+      <rect x="22" y="63" width="40" height="44" rx="12" fill="#00C4A7"/>
+      <line x1="42" y1="107" x2="33" y2="126" stroke="#00C4A7" stroke-width="8" stroke-linecap="round"/>
+      <line x1="42" y1="107" x2="51" y2="126" stroke="#00C4A7" stroke-width="8" stroke-linecap="round"/>
+      <rect x="92" y="38" width="56" height="44" rx="12" fill="#252545"/>
+      <rect x="103" y="16" width="34" height="28" rx="8" fill="#252545"/>
+      <rect x="116" y="8" width="8" height="12" rx="3" fill="#1A1A2E"/>
+      <circle cx="114" cy="29" r="6" fill="#00C4A7"/><circle cx="126" cy="29" r="6" fill="#FFD234"/>
+      <circle cx="114" cy="29" r="2.5" fill="#fff"/><circle cx="126" cy="29" r="2.5" fill="#fff"/>
+      <rect x="108" y="56" width="24" height="5" rx="2.5" fill="#00C4A7"/>
+      <line x1="120" y1="82" x2="120" y2="96" stroke="#252545" stroke-width="8" stroke-linecap="round"/>
+      <rect x="98" y="96" width="44" height="34" rx="10" fill="#252545"/>
+      <line x1="98" y1="106" x2="80" y2="118" stroke="#252545" stroke-width="7" stroke-linecap="round"/>
+      <line x1="142" y1="106" x2="160" y2="118" stroke="#252545" stroke-width="7" stroke-linecap="round"/>
+      <line x1="108" y1="130" x2="103" y2="142" stroke="#252545" stroke-width="7" stroke-linecap="round"/>
+      <line x1="132" y1="130" x2="137" y2="142" stroke="#252545" stroke-width="7" stroke-linecap="round"/>
+      <text x="160" y="28" font-size="18">✨</text>
+      <circle cx="198" cy="40" r="22" fill="#FF8A65"/>
+      <circle cx="191" cy="35" r="3.5" fill="#1A1A2E"/><circle cx="205" cy="35" r="3.5" fill="#1A1A2E"/>
+      <path d="M191 47 Q198 54 205 47" stroke="#1A1A2E" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+      <rect x="178" y="63" width="40" height="44" rx="12" fill="#FFD234"/>
+      <line x1="198" y1="107" x2="189" y2="126" stroke="#FFD234" stroke-width="8" stroke-linecap="round"/>
+      <line x1="198" y1="107" x2="207" y2="126" stroke="#FFD234" stroke-width="8" stroke-linecap="round"/>
+    </svg>
+    <h1>عالم الـ <span class="hy en">Style</span> 🎨</h1>
+    <p class="sub">القطة نفسها يمكن أن تكون رسمًا كرتونيًا، أو لوحة بالألوان المائية، أو مجسمًا من الصلصال، أو شخصية في لعبة فيديو قديمة! اليوم نكتشف أساليب الرسم، ونصنع "قوالب" ثابتة نستخدمها في أي صورة.</p>
+    <p style="font-size:var(--f-xs);opacity:.5;letter-spacing:2px;font-weight:700;text-align:center;">الفصل الأول · الوحدة الثالثة: عالم الـ Style · الجلسة ٨</p>
+  </div>
+</div>
+
+<!-- s1 · الأهداف -->
+<div class="slide bg-teal" id="s1">
+  <div class="blob b1" style="background:var(--yellow);"></div>
+  <div class="si">
+    <span class="tag">🎯 أهداف جلستنا</span>
+    <h1>في نهاية الجلسة سأستطيع أن…</h1>
+    <ul class="lst">
+      <li><div class="ldot">١</div>أشرح ما هو الـ <span class="en">&nbsp;Style&nbsp;</span> وأميّز ٨ أساليب من علاماتها.</li>
+      <li><div class="ldot">٢</div>أستخدم قالبًا ثابتًا <span class="en">&nbsp;Style Block&nbsp;</span> لأغيّر أسلوب أي صورة.</li>
+      <li><div class="ldot">٣</div>أصنع المشهد نفسه بعدة أساليب في أداة حقيقية، وأقارن بينها.</li>
+      <li><div class="ldot">٤</div>أختار الأسلوب المناسب لكل قصة، وأحترم أعمال الفنانين.</li>
+    </ul>
+  </div>
+</div>
+
+<!-- s2 · خطة الجلسة -->
+<div class="slide bg-dark" id="s2">
+  <div class="blob b1"></div>
+  <div class="si">
+    <span class="tag">🗺️ رحلتنا اليوم</span>
+    <h1>خطة جلستنا</h1>
+    <ul class="lst">
+      <li><div class="ldot">⚡</div>تحدي التذكّر السريع</li>
+      <li><div class="ldot">🎨</div>ما هو الـ Style؟ ومعرض الأساليب الثمانية</li>
+      <li><div class="ldot">🕵️</div>لعبة محقق الأساليب</li>
+      <li><div class="ldot">🧩</div>سرّ الثبات: الـ Style Block ومكينة الأساليب</li>
+      <li><div class="ldot">🖼️</div>تجربة حقيقية: مشهد واحد بأربعة أساليب</li>
+      <li><div class="ldot">🎯</div>أيّ Style يناسب القصة؟</li>
+      <li><div class="ldot">🛡️</div>قيمة اليوم: نحترم الفنانين</li>
+    </ul>
+  </div>
+</div>
+
+<!-- s3 · تحدي التذكّر -->
+<div class="slide bg-purple" id="s3">
+  <div class="blob b2" style="background:var(--teal);"></div>
+  <div class="si">
+    <span class="tag">⚡ نشاط ١ · تحدي التذكّر</span>
+    <h1>ماذا تتذكّرون من الجلسة الماضية؟</h1>
+    <div class="carmini">
+      <span class="ci3" id="rcIcon"></span>
+      <div class="ct3" id="rcText"></div>
+      <div class="cg3" id="rcTag"></div>
+      <div class="quizbtns" id="rcBtns"></div>
+      <div class="cflag" id="rcFlag"></div>
+      <div class="carnav"><button class="cbtn" id="rcNext" onclick="rcNext()" disabled>التالي ⬅</button></div>
+      <div class="cdots" id="rcDots"></div>
+    </div>
+  </div>
+</div>
+
+<!-- s4 · ما هو Style -->
+<div class="slide bg-dark" id="s4">
+  <div class="blob b1"></div>
+  <div class="si">
+    <span class="tag tag-tl">💡 المفهوم الأساسي</span>
+    <h1>ما هو الـ <span class="ht en">Style</span>؟</h1>
+    <div class="qb">
+      <p style="font-weight:700;font-size:var(--f-sm);line-height:1.9;">
+        الـ <span class="hy">Style</span> (الأسلوب): <span class="ht">طريقة رسم</span> الصورة، وليس ما فيها.
+        إذا كان المحتوى هو "ماذا نرسم؟"، فالـ Style هو "كيف نرسمه؟".
+      </p>
+    </div>
+    <div class="strip strip-y">👕 تشبيه: الـ Style مثل ملابس الصورة! الشخصية نفسها، لكن "ثيابها" تتغيّر فيتغيّر شكلها وإحساسها.</div>
+    <div class="strip strip-t">🔍 لنعرف أيّ Style نبحث عن <b>٤ علامات</b>: الخطوط ✏️ · الألوان 🎨 · الأشكال 🔷 · الظلال 🌓</div>
+  </div>
+</div>
+
+<!-- s5 · معرض الأساليب -->
+<div class="slide bg-purple" id="s5">
+  <div class="blob b2" style="background:var(--yellow);"></div>
+  <div class="si">
+    <span class="tag">🖼️ معرض الأساليب</span>
+    <h1>٨ أساليب لنكتشفها</h1>
+    <p class="sub" style="font-size:var(--f-xs);">اضغطوا على كل أسلوب لتعرفوا علاماته 👇</p>
+    <div class="grid g4" id="styleGrid"></div>
+  </div>
+</div>
+
+<!-- s6 · محقق الأساليب -->
+<div class="slide bg-teal" id="s6">
+  <div class="blob b2" style="background:var(--dark);opacity:.16;"></div>
+  <div class="si">
+    <span class="tag">🕵️ نشاط ٢ · محقق الأساليب</span>
+    <h1>ما اسم هذا الـ Style؟</h1>
+    <div class="carmini">
+      <span class="ci3" id="sdIcon"></span>
+      <div class="ct3" id="sdText"></div>
+      <div class="cg3" id="sdTag"></div>
+      <div class="quizbtns" id="sdBtns"></div>
+      <div class="cflag" id="sdFlag"></div>
+      <div class="carnav"><button class="cbtn" id="sdNext" onclick="sdNext()" disabled>التالي ⬅</button></div>
+      <div class="cdots" id="sdDots"></div>
+    </div>
+  </div>
+</div>
+
+<!-- s7 · سرّ الثبات -->
+<div class="slide bg-dark" id="s7">
+  <div class="blob b1"></div>
+  <div class="si">
+    <span class="tag tag-tl">🧩 سرّ الثبات</span>
+    <h1>الـ <span class="ht en">Style Block</span>: قالب الأسلوب</h1>
+    <div class="qb">
+      <p style="font-weight:700;font-size:var(--f-sm);line-height:1.9;">
+        الـ <span class="hy en">Style Block</span> جملة نكتب فيها <span class="ht">علامات الأسلوب</span>
+        (الخطوط، الألوان، الأشكال، الظلال) مرة واحدة، ثم ننسخها كما هي في كل Prompt.
+      </p>
+    </div>
+    <div class="cmp">
+      <div class="cs l"><span class="cem">🎲</span><span class="cen">بدون قالب</span>
+        <span class="car">"قطة بأسلوب جميل"<br>كلمة "جميل" غامضة، فيفسّرها كل Prompt بشكل مختلف.</span></div>
+      <div class="vsc">VS</div>
+      <div class="cs r"><span class="cem">🧩</span><span class="cen">مع قالب</span>
+        <span class="car">نكرر وصف العلامات نفسه<br>فتتقارب النتائج بين الصور.</span></div>
+    </div>
+    <div class="strip strip-y">📝 القالب: <b>[من؟ + ماذا يفعل؟ + أين؟]، [Style Block]</b></div>
+    <div class="strip strip-t">🔬 القالب <b>يقرّب</b> النتيجة ولا يضمنها حرفيًا، فقد تختلف الصور قليلًا. وإذا اختلفت كثيرًا نعدّل الوصف ونعيد المحاولة (دائرة التحسين).</div>
+  </div>
+</div>
+
+<!-- s8 · مكتبة Style Blocks -->
+<div class="slide bg-purple" id="s8">
+  <div class="blob b1" style="background:var(--yellow);"></div>
+  <div class="si">
+    <span class="tag">📚 مكتبة الـ Style Blocks</span>
+    <h1>قوالب ثابتة جاهزة للنسخ</h1>
+    <p class="sub" style="font-size:var(--f-xs);">انسخوا القالب كما هو، والصقوه في نهاية أي Prompt بعد فاصلة ،</p>
+    <div id="blockLib" style="width:100%;display:flex;flex-direction:column;gap:8px;"></div>
+  </div>
+</div>
+
+<!-- s9 · مكينة الأساليب -->
+<div class="slide bg-dark" id="s9">
+  <div class="blob b2"></div>
+  <div class="si">
+    <span class="tag">⚙️ نشاط ٣ · مكينة الأساليب</span>
+    <h1>محتوى واحد + Style تختاره</h1>
+    <div style="font-size:var(--f-xs);font-weight:900;width:100%;">🧑 المحتوى:</div>
+    <div class="pool" id="subjPool" style="justify-content:flex-start;"></div>
+    <div style="font-size:var(--f-xs);font-weight:900;width:100%;">🎨 الـ Style:</div>
+    <div class="pool" id="stylePool" style="justify-content:flex-start;"></div>
+    <div class="pcard" style="border-inline-start-color:var(--teal);"><p id="machOut" style="font-size:var(--f-sm);"><span class="pl">الـ Prompt الكامل</span>اختاروا محتوى وأسلوبًا…</p><button class="copyb" onclick="copyP(this)">نسخ</button></div>
+    <div class="strip strip-y">👀 لاحظوا: عندما تغيّرون الـ Style، يتغيّر الجزء الأصفر فقط، ويبقى المحتوى كما هو.</div>
+  </div>
+</div>
+
+<!-- s10 · التجربة الحقيقية -->
+<div class="slide bg-mixed" id="s10">
+  <div class="si">
+    <span class="tag tag-tl">🖼️ نشاط ٤ · مع أداة حقيقية</span>
+    <h1>مشهد واحد… ٤ أساليب!</h1>
+    <div class="tools">
+      <a class="tool" href="https://gemini.google.com/" target="_blank" rel="noopener">🔷 Gemini ↗</a>
+      <a class="tool" href="https://chatgpt.com/" target="_blank" rel="noopener">🟢 ChatGPT ↗</a>
+      <a class="tool" href="https://copilot.microsoft.com/" target="_blank" rel="noopener">🟣 Copilot ↗</a>
+    </div>
+    <ul class="check" id="expSteps">
+      <li><span class="bx"></span><span>١. يختار كل فريق محتوى من مكينة الأساليب، ويختار ٤ أساليب مختلفة.</span></li>
+      <li><span class="bx"></span><span>٢. يولّد الصورة الأولى بالـ Prompt الكامل (المحتوى + الـ Style Block الأول).</span></li>
+      <li><span class="bx"></span><span>٣. في المحادثة نفسها يرسل Prompt التحويل بالأسفل، مع الـ Style Block الثاني… ثم الثالث والرابع.</span></li>
+      <li><span class="bx"></span><span>٤. يحمّل الصور الأربع ⬇️ ويضعها جنبًا إلى جنب.</span></li>
+      <li><span class="bx"></span><span>٥. يعرض الفريق صوره، ويخمّن الصف اسم كل Style من علاماته الأربع.</span></li>
+    </ul>
+    <div class="pcard"><p><span class="pl">Prompt التحويل (في المحادثة نفسها)</span>أعد رسم الصورة نفسها تمامًا، بالشخصية والمكان والحركة نفسها، لكن غيّر الأسلوب فقط: [الصق الـ Style Block هنا]</p><button class="copyb" onclick="copyP(this)">نسخ</button></div>
+    <div class="strip strip-y">🤔 لاحظوا: هل بقيت الشخصية نفسها في الصور الأربع؟ إذا تغيّرت كثيرًا، جرّبوا إضافة: "حافظ على شكل الشخصية وألوان ملابسها".</div>
+  </div>
+</div>
+
+<!-- s11 · أيّ Style يناسب -->
+<div class="slide bg-teal" id="s11">
+  <div class="blob b1" style="background:var(--yellow);"></div>
+  <div class="si">
+    <span class="tag">🎯 نشاط ٥ · أيّ Style يناسب القصة؟</span>
+    <h1>كل قصة تحتاج ثيابها المناسبة</h1>
+    <div class="carmini">
+      <span class="ci3" id="fitIcon"></span>
+      <div class="ct3" id="fitText"></div>
+      <div class="cg3" id="fitTag"></div>
+      <div class="quizbtns" id="fitBtns"></div>
+      <div class="cflag" id="fitFlag"></div>
+      <div class="carnav"><button class="cbtn" id="fitNext" onclick="fitNext()" disabled>التالي ⬅</button></div>
+      <div class="cdots" id="fitDots"></div>
+    </div>
+  </div>
+</div>
+
+<!-- s12 · المصطلحات -->
+<div class="slide bg-purple" id="s12">
+  <div class="blob b2" style="background:var(--teal);"></div>
+  <div class="si">
+    <span class="tag">📖 قاموس صانع القصص</span>
+    <h1>مصطلحات اليوم</h1>
+    <p class="sub" style="font-size:var(--f-xs);">حاولوا تعريف كل كلمة بأنفسكم أولًا، ثم اضغطوا البطاقة للتأكد 👇</p>
+    <div class="grid g2" id="termsGrid"></div>
+  </div>
+</div>
+
+<!-- s13 · قيمة اليوم -->
+<div class="slide bg-purple" id="s13">
+  <div class="blob b1" style="background:var(--yellow);"></div>
+  <div class="si">
+    <span class="tag">🛡️ قيمة اليوم · نحترم الفنانين</span>
+    <h1>الأسلوب العام… والأسلوب الخاص</h1>
+    <div class="grid g2">
+      <div class="card c-tl" style="cursor:default;"><span class="ci">🌍</span><span class="ct">أسلوب عام</span><span class="cd">مثل الألوان المائية والكرتون والصلصال: طرق يستخدمها الفنانون منذ زمن طويل، وهي للجميع.</span></div>
+      <div class="card c-yl" style="cursor:default;"><span class="ci">👩‍🎨</span><span class="ct">أسلوب خاص</span><span class="cd">طريقة فنان معيّن في الرسم، قضى سنوات يطوّرها. هي ثمرة تعبه وتميّزه.</span></div>
+    </div>
+    <p class="sub" style="font-size:var(--f-xs);">مقبول أم لا؟ فكّروا ثم اضغطوا للكشف 👇</p>
+    <div class="grid g2" id="respGrid"></div>
+    <div class="strip strip-y">💛 <b>أصف الأسلوب بعلاماته، ولا أنسخ عمل فنان بعينه.</b> وأكون صادقًا: صورة AI ليست لوحة رسمتها بيدي.</div>
+  </div>
+</div>
+
+<!-- s14 · البطاقة المرجعية -->
+<div class="slide bg-teal" id="s14">
+  <div class="si">
+    <span class="tag">📌 بطاقتي المرجعية · الجلسة ٨</span>
+    <div class="refcard">
+      <h3>ما تعلّمته اليوم</h3>
+      <div class="refrow"><span class="ri">🎨</span><span><b>Style</b> الأسلوب: طريقة رسم الصورة، وليس ما فيها. علاماته: الخطوط، الألوان، الأشكال، الظلال.</span></div>
+      <div class="refrow"><span class="ri">🖼️</span><span>الأساليب الثمانية: كرتوني · ثلاثي الأبعاد · ألوان مائية · صلصال · Pixel Art · قلم رصاص · أقلام شمعية · قصاصات ورق.</span></div>
+      <div class="refrow"><span class="ri">📝</span><span>القالب: <b>[من؟ + ماذا يفعل؟ + أين؟]، [Style Block].</b></span></div>
+      <div class="refrow"><span class="ri">🔁</span><span>Prompt التحويل: "أعد رسم الصورة نفسها تمامًا، لكن غيّر الأسلوب فقط: [Style Block]".</span></div>
+      <div class="refrow"><span class="ri">🛡️</span><span>قاعدتي: أصف الأسلوب بعلاماته، ولا أنسخ عمل فنان بعينه، ولا أدّعي أنني رسمت صورة AI بيدي.</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- s15 · بطاقة الخروج -->
+<div class="slide bg-dark" id="s15">
+  <div class="blob b1"></div>
+  <div class="si">
+    <span class="tag">📝 بطاقة الخروج</span>
+    <h1>قبل أن نغادر…</h1>
+    <div class="qb">
+      <p style="font-weight:800;font-size:var(--f-sm);margin-bottom:12px;line-height:1.7;">١. أيّ Style أحببته أكثر لقصتك في نهاية المنهاج؟ ولماذا؟</p>
+      <input type="text" class="rinput" id="reflectInput" placeholder="مثال: الألوان المائية، لأن قصتي هادئة">
+      <button class="sbtn" style="margin-top:12px;" onclick="saveReflect()">شاركت فكرتي ✅</button>
+      <p class="savedmsg" id="savedLine">🎉 اختيار رائع! تذكّر علاماته الأربع، واحفظ الـ Style Block الخاص به.</p>
+    </div>
+    <div class="qb">
+      <p style="font-weight:800;font-size:var(--f-sm);margin-bottom:6px;line-height:1.7;">٢. سؤال المفكّرين: رسمنا القطة نفسها بأسلوب الصلصال ثم بأسلوب Pixel. هل هي القطة نفسها؟</p>
+      <div class="quizbtns">
+        <button class="qbtn" onclick="feel()">نعم</button>
+        <button class="qbtn" onclick="feel()">لا</button>
+        <button class="qbtn" onclick="feel()">نعم ولا</button>
+      </div>
+      <div class="cflag good" id="feelFlag">💡 المحتوى هو نفسه (القطة وما تفعله)، لكن الـ Style غيّر شكلها وإحساسها. تمامًا مثلك: أنت الشخص نفسه، سواء لبست ثياب المدرسة أو ثياب العيد!</div>
+    </div>
+  </div>
+</div>
+
+<!-- s16 · الختام -->
+<div class="slide bg-dark" id="s16">
+  <div class="stars" id="stars2"></div>
+  <div class="blob b1"></div><div class="blob b2"></div>
+  <div class="si">
+    <span style="font-size:clamp(50px,14vw,80px);">🎨🏅</span>
+    <h1>أحسنتم يا فناني الـ <span class="hy">Style</span>!</h1>
+    <p class="sub">اليوم عرفتم الفرق بين المحتوى والأسلوب، واكتشفتم ٨ أساليب من علاماتها، ورسمتم مشهدًا واحدًا بأساليب مختلفة. 👏</p>
+    <div class="strip strip-t">🏠 مهمة البيت: ابحث في بيتك عن ٣ رسومات بأساليب مختلفة (علبة حبوب، كتاب قصص، لعبة فيديو…) واكتب اسم الـ Style لكل واحدة.</div>
+    <p style="font-size:var(--f-xs);opacity:.5;margin-top:10px;">مؤسسة رواد المستقبل التعليمية · إعداد: المهندسة ريان دباغية</p>
+  </div>
+</div>
+
+<script>
+const N = 17;
+let c = 0, busy = false, tx = 0;
+
+function fillStars(id){
+  const sc = document.getElementById(id);
+  if(!sc) return;
+  for (let i = 0; i < 22; i++) {
+    const s = document.createElement('div');
+    s.className = 'star';
+    s.style.cssText = `left:${(Math.random()*100).toFixed(1)}%;top:${(Math.random()*100).toFixed(1)}%;`
+      + `animation-delay:${(Math.random()*3).toFixed(2)}s;animation-duration:${(1.6+Math.random()*2).toFixed(2)}s;`;
+    sc.appendChild(s);
+  }
+}
+fillStars('stars'); fillStars('stars2');
+
+const de = document.getElementById('dots');
+for (let i = 0; i < N; i++) {
+  const d = document.createElement('div');
+  d.className = 'dot' + (i === 0 ? ' on' : '');
+  d.onclick = () => goTo(i);
+  de.appendChild(d);
+}
+function ui() {
+  document.getElementById('progress').style.width = ((c+1)/N*100) + '%';
+  document.querySelectorAll('.dot').forEach((d,i) => d.classList.toggle('on', i===c));
+}
+function goTo(n) {
+  if (busy || n === c || n < 0 || n >= N) return;
+  busy = true;
+  const pv = document.getElementById('s'+c);
+  const nx = document.getElementById('s'+n);
+  pv.classList.add('exit'); pv.classList.remove('active');
+  c = n; ui();
+  requestAnimationFrame(() => {
+    nx.classList.add('active');
+    nx.scrollTop = 0;
+    setTimeout(() => { pv.classList.remove('exit'); busy = false; }, 500);
+  });
+}
+function go(d) { goTo(c + d); }
+document.addEventListener('keydown', e => {
+  if (e.target && e.target.tagName === 'INPUT') return;
+  if (e.key === 'ArrowLeft')  go(1);
+  if (e.key === 'ArrowRight') go(-1);
+});
+document.addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, {passive:true});
+document.addEventListener('touchend', e => {
+  const dx = e.changedTouches[0].clientX - tx;
+  if (Math.abs(dx) > 42) go(dx < 0 ? 1 : -1);
+}, {passive:true});
+ui();
+
+function dotsFor(el, n){ for(let i=0;i<n;i++){ el.appendChild(document.createElement('span')); } }
+function setDots(el, i){ [...el.children].forEach((d,k)=>d.classList.toggle('on', k===i)); }
+
+/* ---------- محرّك أسئلة عام ---------- */
+function makeQuiz(p, items, wrongMsg){
+  let i=0, done=false;
+  const dots=document.getElementById(p+'Dots'); dotsFor(dots, items.length);
+  function render(){
+    const q=items[i];
+    document.getElementById(p+'Icon').textContent=q.ic;
+    document.getElementById(p+'Text').textContent=q.q;
+    document.getElementById(p+'Tag').textContent=(i+1)+' / '+items.length;
+    const b=document.getElementById(p+'Btns'); b.innerHTML='';
+    q.opts.forEach((o,k)=>{ const bt=document.createElement('button'); bt.className='qbtn'; bt.style.lineHeight='1.6'; bt.textContent=o; bt.onclick=()=>answer(k); b.appendChild(bt); });
+    const f=document.getElementById(p+'Flag'); f.className='cflag'; f.textContent='';
+    document.getElementById(p+'Next').disabled=true; done=false; setDots(dots,i);
+  }
+  function answer(k){
+    if(done) return;
+    const q=items[i], f=document.getElementById(p+'Flag');
+    if(k===q.a){ done=true; f.textContent='🎉 '+q.e+(i===items.length-1?' 🏁 أنهيتم النشاط!':''); f.className='cflag show good'; document.getElementById(p+'Next').disabled=(i===items.length-1); }
+    else { f.textContent='🤔 '+wrongMsg; f.className='cflag show'; }
+  }
+  render();
+  return ()=>{ if(i<items.length-1){ i++; render(); } };
+}
+
+/* ---------- الأساليب وقوالبها الثابتة ---------- */
+const styles=[
+  {ic:'🖍️', n:'كرتوني', en:'2D Cartoon', f:'خطوط خارجية سوداء واضحة، ألوان مسطحة زاهية، ظلال قليلة.', b:'بأسلوب رسوم كرتونية ثنائية الأبعاد، بخطوط خارجية واضحة وألوان مسطحة زاهية وظلال بسيطة.'},
+  {ic:'🎞️', n:'ثلاثي الأبعاد', en:'3D Animation', f:'أشكال مستديرة ناعمة ومجسّمة، إضاءة لطيفة ولمعان، مثل أفلام الرسوم المتحركة.', b:'بأسلوب رسوم متحركة ثلاثية الأبعاد، بأشكال ناعمة مستديرة وإضاءة لطيفة وألوان مشرقة.'},
+  {ic:'💧', n:'ألوان مائية', en:'Watercolor', f:'ألوان شفافة تمتزج ببعضها، حواف ناعمة غير حادة، وتدرّجات لونية خفيفة.', b:'بأسلوب الألوان المائية على ورق أبيض، بألوان شفافة ناعمة تمتزج ببعضها وحواف غير حادة.'},
+  {ic:'🧱', n:'صلصال', en:'Clay Style', f:'مجسمات من الصلصال بأشكال ممتلئة ومستديرة، وبصمات أصابع ظاهرة أحيانًا.', b:'بأسلوب مجسمات الصلصال المصنوعة يدويًا، بأشكال ممتلئة مستديرة وبصمات أصابع خفيفة وألوان زاهية.'},
+  {ic:'👾', n:'بكسل', en:'Pixel Art', f:'مربعات صغيرة ظاهرة، ألوان قليلة، مثل ألعاب الفيديو القديمة.', b:'بأسلوب Pixel Art مثل ألعاب الفيديو القديمة، بمربعات صغيرة واضحة وعدد قليل من الألوان.'},
+  {ic:'✏️', n:'قلم رصاص', en:'Pencil Sketch', f:'رمادي فقط، خطوط تظليل متقاطعة، مثل مسودّة الرسّام.', b:'بأسلوب رسم بقلم الرصاص على ورق أبيض، باللون الرمادي فقط، مع خطوط تظليل ناعمة.'},
+  {ic:'🖌️', n:'أقلام شمعية', en:'Crayon', f:'خطوط سميكة طفولية مرحة، ألوان قوية، وتلوين غير منتظم يظهر فيه الورق الأبيض.', b:'بأسلوب رسم بأقلام التلوين الشمعية على ورق، بخطوط سميكة طفولية مرحة وألوان قوية وتلوين غير منتظم.'},
+  {ic:'✂️', n:'قصاصات ورق', en:'Paper Cut', f:'طبقات من الورق الملوّن الملصوق، ظلال خفيفة بين الطبقات.', b:'بأسلوب قصاصات الورق الملوّن الملصوقة فوق بعضها بطبقات، مع ظلال خفيفة بين الطبقات.'},
+];
+
+/* معرض الأساليب */
+const sg=document.getElementById('styleGrid');
+styles.forEach(s=>{
+  const cd=document.createElement('div'); cd.className='card term';
+  cd.innerHTML=`<span class="ci">${s.ic}</span><span class="ct">${s.n}</span><span class="cd en" style="font-weight:700;">${s.en}</span><span class="hint">اضغط للعلامات</span><span class="rv">${s.f}</span>`;
+  cd.addEventListener('click',()=>cd.classList.toggle('open'));
+  sg.appendChild(cd);
+});
+
+/* مكتبة القوالب */
+const lib=document.getElementById('blockLib');
+styles.forEach(s=>{
+  const d=document.createElement('div'); d.className='pcard';
+  d.innerHTML=`<p><span class="pl">${s.ic} ${s.n} · ${s.en}</span>${s.b}</p><button class="copyb" onclick="copyP(this)">نسخ</button>`;
+  lib.appendChild(d);
+});
+
+/* ---------- نشاط ١: تحدي التذكّر ---------- */
+const rcNext = makeQuiz('rc', [
+  {ic:'🔄', q:'ما ترتيب دائرة التحسين؟', opts:['أكتب ← أولّد ← أفحص ← أعدّل','أولّد ← أستسلم ← أغيّر الأداة'], a:0, e:'أكتب ← أولّد ← أفحص ← أعدّل، ثم نكرر.'},
+  {ic:'🦸', q:'أريد أن تبدو الشخصية قوية وعملاقة. أيّ زاوية أختار؟', opts:['Close-up','Low Angle','Bird\'s-eye'], a:1, e:'Low Angle: الكاميرا من الأسفل.'},
+  {ic:'🐉', q:'الصورة رائعة لكن لون التنين خطأ. ماذا أكتب؟', opts:['أبدأ محادثة جديدة','أبقِ كل شيء كما هو، وغيّر لون التنين فقط'], a:1, e:'Follow-up Prompt في المحادثة نفسها.'},
+], 'حاول مرة أخرى، وراجع ما تعلمناه في الجلسة الماضية.');
+
+/* ---------- نشاط ٢: محقق الأساليب ---------- */
+const sdItems=[
+  {ic:'🟩', q:'أرى مربعات صغيرة واضحة، وألوانًا قليلة، وتذكّرني بألعاب الفيديو القديمة.', opts:['قصاصات ورق','بكسل','ألوان مائية'], a:1, e:'Pixel Art: الصورة مبنية من مربعات صغيرة اسمها Pixels.'},
+  {ic:'🫧', q:'الألوان شفافة وتمتزج ببعضها، والحواف ناعمة كأن الماء سال على الورق.', opts:['ألوان مائية','صلصال','كرتوني'], a:0, e:'Watercolor: ألوان مائية.'},
+  {ic:'👆', q:'الشخصيات تبدو كمجسمات، وعليها بصمات أصابع صغيرة!', opts:['ثلاثي الأبعاد','أقلام شمعية','صلصال'], a:2, e:'Clay Style: الصلصال، وبصمات الأصابع أهم علاماته.'},
+  {ic:'⬜', q:'لا يوجد أي لون، فقط رمادي، وخطوط تظليل متقاطعة.', opts:['قلم رصاص','بكسل','قصاصات ورق'], a:0, e:'Pencil Sketch: قلم الرصاص.'},
+  {ic:'📄', q:'أرى طبقات من الورق فوق بعضها، وبينها ظلال خفيفة.', opts:['كرتوني','قصاصات ورق','ألوان مائية'], a:1, e:'Paper Cut: قصاصات الورق.'},
+  {ic:'✨', q:'الأشكال مستديرة ناعمة ولامعة، وتشبه أفلام الرسوم المتحركة الحديثة.', opts:['ثلاثي الأبعاد','قلم رصاص','أقلام شمعية'], a:0, e:'3D Animation: ثلاثي الأبعاد.'},
+];
+const sdNext = makeQuiz('sd', sdItems, 'ركّز على العلامات: الخطوط، الألوان، الأشكال، الظلال.');
+
+/* ---------- مكينة الأساليب ---------- */
+const subjects=[
+  'ارسم صورة لقطة صغيرة ترتدي خوذة رائد فضاء وتقفز على سطح القمر',
+  'ارسم صورة لولد وبنت يبنيان قلعة رملية كبيرة على الشاطئ',
+  'ارسم صورة لتنين صغير لطيف يقرأ كتابًا تحت شجرة في الغابة',
+  'ارسم صورة لروبوت يسقي الزهور في حديقة على سطح مبنى',
+];
+const subjShort=['🐱 قطة على القمر','🏰 قلعة رملية','🐉 تنين قارئ','🤖 روبوت بستاني'];
+let mS=null, mT=null;
+const sp=document.getElementById('subjPool'), stp=document.getElementById('stylePool');
+subjShort.forEach((t,i)=>{ const b=document.createElement('button'); b.className='pbtn'; b.textContent=t; b.onclick=()=>{ mS=i; paintMach(); }; sp.appendChild(b); });
+styles.forEach((s,i)=>{ const b=document.createElement('button'); b.className='pbtn'; b.style.borderColor='#FFD234'; b.textContent=s.ic+' '+s.n; b.onclick=()=>{ mT=i; paintMach(); }; stp.appendChild(b); });
+function paintMach(){
+  [...sp.children].forEach((b,i)=>{ b.style.background = i===mS ? '#00C4A7' : 'rgba(255,255,255,.12)'; });
+  [...stp.children].forEach((b,i)=>{ const on=i===mT; b.style.background = on ? '#FFD234' : 'rgba(255,255,255,.12)'; b.style.color = on ? '#1A1A2E' : '#fff'; });
+  const o=document.getElementById('machOut');
+  const a = mS===null ? '<span style="opacity:.45;">[المحتوى]</span>' : subjects[mS];
+  const b = mT===null ? '<span style="opacity:.45;">[Style Block]</span>' : '<span style="color:#FFD234;">'+styles[mT].b+'</span>';
+  o.innerHTML='<span class="pl">الـ Prompt الكامل</span>'+a+'، '+b;
+}
+
+/* ---------- خطوات التجربة ---------- */
+document.querySelectorAll('#expSteps li').forEach(li=>li.addEventListener('click',()=>{
+  li.classList.toggle('done');
+  li.querySelector('.bx').textContent = li.classList.contains('done') ? '✓' : '';
+}));
+
+/* ---------- أيّ Style يناسب ---------- */
+const fitNext = makeQuiz('fit', [
+  {ic:'🎮', q:'قصة عن طفل يدخل داخل لعبة فيديو قديمة ويجمع العملات الذهبية.', opts:['بكسل','ألوان مائية','قلم رصاص'], a:0, e:'Pixel Art! يجعلنا نشعر أننا داخل اللعبة فعلًا.'},
+  {ic:'🌙', q:'قصة هادئة تُقرأ قبل النوم، عن غيمة صغيرة تبحث عن أمها.', opts:['بكسل','ألوان مائية','صلصال'], a:1, e:'الألوان المائية: ناعمة وهادئة، تناسب قصص النوم.'},
+  {ic:'🕵️', q:'قصة غامضة عن محقق صغير يتتبّع آثار أقدام في الليل.', opts:['أقلام شمعية مرحة','قلم رصاص رمادي','قصاصات ورق ملوّنة'], a:1, e:'قلم الرصاص الرمادي يعطي إحساس الغموض والتحقيق.'},
+  {ic:'🎉', q:'قصة مرحة ومضحكة عن حيوانات المزرعة تقيم حفلة عيد ميلاد.', opts:['صلصال','قلم رصاص','بكسل'], a:0, e:'الصلصال مرح وممتلئ ومضحك، فيناسب القصص المرحة.'},
+], 'فكّر في إحساس القصة: هادئ؟ مرح؟ غامض؟ ثم اختر الأسلوب الذي يعطي هذا الإحساس.');
+
+/* ---------- المصطلحات ---------- */
+const terms = [
+  {ic:'🎨', en:'Style', ar:'الأسلوب', d:'طريقة رسم الصورة (خطوطها وألوانها وأشكالها وظلالها)، وليس ما فيها.'},
+  {ic:'🧩', en:'Style Block', ar:'قالب الأسلوب', d:'جملة ثابتة تصف علامات الأسلوب، ننسخها في نهاية أي Prompt ليقترب الأسلوب في كل الصور.'},
+  {ic:'🧑', en:'Content', ar:'المحتوى', d:'ما نرسمه: من هو؟ ماذا يفعل؟ أين؟ وهو يبقى كما هو عندما نغيّر الأسلوب.'},
+  {ic:'🟩', en:'Pixel', ar:'البكسل', d:'أصغر عنصر مربّع في الصورة الرقمية. في Pixel Art نراه بوضوح.'},
+];
+const termsGrid = document.getElementById('termsGrid');
+terms.forEach(t=>{
+  const cd = document.createElement('div');
+  cd.className = 'card term';
+  cd.innerHTML = `<span class="ci">${t.ic}</span><span class="ct en">${t.en}</span>
+    <span class="cd" style="font-weight:700;">${t.ar}</span>
+    <span class="hint">اضغط للتعريف</span><span class="rv">${t.d}</span>`;
+  cd.addEventListener('click', ()=> cd.classList.toggle('open'));
+  termsGrid.appendChild(cd);
+});
+
+/* ---------- نسخ الـ Prompt ---------- */
+function copyP(btn){
+  const p = btn.parentElement.querySelector('p').cloneNode(true);
+  const lbl = p.querySelector('.pl'); if(lbl) lbl.remove();
+  const text = p.textContent.trim();
+  const done = ()=>{ btn.textContent='✓ تم'; btn.classList.add('done'); setTimeout(()=>{ btn.textContent='نسخ'; btn.classList.remove('done'); }, 1600); };
+  try{
+    if(navigator.clipboard && window.isSecureContext){
+      navigator.clipboard.writeText(text).then(done, ()=>fallbackCopy(text, done));
+    } else { fallbackCopy(text, done); }
+  } catch(e){ fallbackCopy(text, done); }
+}
+function fallbackCopy(text, done){
+  try{
+    const ta = document.createElement('textarea');
+    ta.value = text; ta.style.position='fixed'; ta.style.opacity='0';
+    document.body.appendChild(ta); ta.select(); document.execCommand('copy');
+    document.body.removeChild(ta); done();
+  } catch(e){}
+}
+
+/* ---------- نحترم الفنانين ---------- */
+const resp=[
+  {ic:'💧', lb:'"ارسم قطة بأسلوب الألوان المائية بألوان هادئة"', ok:true, e:'✅ مقبول: الألوان المائية أسلوب عام للجميع.'},
+  {ic:'📋', lb:'"انسخ رسمة الفنانة (فلانة) كما هي تمامًا"', ok:false, e:'⛔ غير مقبول: هذا عمل خاص بفنانة تعبت عليه. نصف الأسلوب بعلاماته بدل نسخ عملها.'},
+  {ic:'📚', lb:'"بأسلوب يشبه رسوم كتب الأطفال، بخطوط ناعمة وألوان دافئة"', ok:true, e:'✅ مقبول: وصفنا الأسلوب بعلاماته العامة.'},
+  {ic:'🏆', lb:'شاركت بصورة AI في مسابقة رسم يدوي وقلت إنني رسمتها', ok:false, e:'⛔ غير مقبول: هذا ليس صدقًا، وليس عادلًا مع من رسموا بأيديهم.'},
+];
+const respGrid=document.getElementById('respGrid');
+resp.forEach(it=>{
+  const cd=document.createElement('div'); cd.className='card';
+  cd.innerHTML=`<span class="ci">${it.ic}</span><span class="ct" style="line-height:1.5;">${it.lb}</span><span class="hint">اضغط للكشف</span><span class="rv">${it.e}</span>`;
+  cd.addEventListener('click',()=>cd.classList.add('open', it.ok?'yes':'no'));
+  respGrid.appendChild(cd);
+});
+
+/* ---------- بطاقة الخروج ---------- */
+function saveReflect(){
+  const inp = document.getElementById('reflectInput');
+  if(inp.value.trim().length===0){ inp.focus(); return; }
+  document.getElementById('savedLine').classList.add('show');
+}
+function feel(){ document.getElementById('feelFlag').classList.add('show'); }
+</script>
+</body>
+</html>
